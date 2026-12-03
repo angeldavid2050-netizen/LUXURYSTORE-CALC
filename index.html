@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Test de fragancias · Luxury Store">
+<meta property="og:description" content="4 preguntas y te recomendamos tus 3 decants ideales. Yopal, Casanare.">
+<title>Test de Fragancias Luxury Store</title>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: una sola columna tipo tarjeta de producto; fondo gris neutro, tarjetas blancas, un solo acento cobre. */
+:root{
+  --bg:#ececec;
+  --card:#ffffff;
+  --tile:#f2f2f2;
+  --ink:#1d1b1a;
+  --muted:#6f6a66;
+  --line:#dedad6;
+  --copper:#b9542a;
+  --copper-2:#e79a45;
+  --pill-warm:#f6e3c6;
+  --pill-warm-ink:#8a4519;
+  --pill-teal:#3f8f84;
+  --pill-teal-ink:#ffffff;
+  --display:"Michroma","Arial Black",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{text-align:center;display:flex;flex-direction:column;gap:6px;padding-block:8px 4px}
+.brand{font-family:var(--display);font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink)}
+.brand small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-top:4px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(20px,5.4vw,26px);line-height:1.35;margin:8px 0 0;text-wrap:balance}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.card{background:var(--card);border-radius:24px;padding:22px 20px;box-shadow:0 10px 30px rgba(40,30,20,.07)}
+.step-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.bar{height:4px;background:var(--tile);border-radius:4px;margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--copper),var(--copper-2));border-radius:4px;transition:width .3s ease}
+h2{font-size:21px;line-height:1.3;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:76px;transition:border-color .15s,transform .1s,background .15s}
+.opt b{font-weight:800;font-size:15px}
+.opt span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.opt:hover{border-color:var(--copper-2)}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed="true"]{border-color:var(--copper);background:#fbf3ec}
+.opt:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--copper-2);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;min-height:24px}
+.link{background:none;border:0;padding:4px 0;font:inherit;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* Resultados */
+.res-head{text-align:center;display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.res-head .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.res-head h2{margin:0}
+.answers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 0}
+.answers span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.picks{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.pick{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center}
+.tile{background:var(--tile);border-radius:18px;aspect-ratio:1/1.15;max-width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}
+.tile .rank{position:absolute;top:8px;left:10px;font-family:var(--display);font-size:11px;color:var(--muted)}
+.tile svg{width:100%;height:auto;display:block}
+.pick-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pick-body small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pick-body h3{margin:0;font-family:var(--display);font-weight:400;font-size:15px;line-height:1.35}
+.pick-body p{margin:0;font-size:13.5px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--pill-warm);color:var(--pill-warm-ink)}
+.pill.teal{background:var(--pill-teal);color:var(--pill-teal-ink)}
+.also{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.also b{color:var(--ink)}
+.pack{margin-top:16px;background:var(--tile);border-radius:16px;padding:14px 16px;font-size:14px}
+.pack b{display:block;font-size:15px;margin-bottom:2px}
+.btn{appearance:none;border:0;width:100%;border-radius:999px;padding:17px 20px;font:inherit;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn-main{background:linear-gradient(90deg,var(--copper),var(--copper-2));color:#fff;box-shadow:0 10px 24px rgba(185,84,42,.28);margin-top:18px}
+.btn-main svg{width:20px;height:20px;flex:none}
+.wa-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.wa-note button{font-size:12.5px}
+/* Código y mapa */
+.coupon{display:flex;flex-direction:column;gap:12px;text-align:center}
+.coupon .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed var(--copper-2);border-radius:16px;padding:12px 14px 12px 18px}
+.code strong{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.12em;user-select:all}
+.code button{appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+.coupon p{margin:0;font-size:14px;color:var(--muted)}
+.map{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.map svg{display:block;width:100%;height:auto}
+.map-foot{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--card)}
+.map-foot b{display:block;font-size:15px}
+.map-foot span{font-size:13px;color:var(--muted)}
+.map-foot em{font-style:normal;font-weight:800;font-size:13px;color:var(--copper);white-space:nowrap}
+footer{text-align:center;font-size:12px;color:var(--muted)}
+@media (max-width:380px){.opts{grid-template-columns:1fr}.opt{min-height:0}.pick{grid-template-columns:92px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Luxury Store<small>Decants · Yopal, Casanare</small></div>
+    <h1>Encuentra tu fragancia en 4 preguntas</h1>
+    <p class="lead">Responde y te recomendamos 3 decants de nuestra tienda. Al final, nos envías tu resultado por WhatsApp.</p>
+  </header>
+
+  <section class="card" id="quiz" aria-live="polite">
+    <div class="step-meta"><span id="stepLabel">Pregunta 1 de 4</span><span id="stepName">Para quién</span></div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <h2 id="qTitle">¿Para quién es la fragancia?</h2>
+    <div class="opts" id="opts"></div>
+    <div class="nav"><button class="link" id="backBtn" type="button" hidden>← Anterior</button><span></span></div>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <div class="res-head">
+      <span class="eyebrow">Tu resultado</span>
+      <h2 id="resTitle">Tus 3 decants recomendados</h2>
+      <div class="answers" id="answers"></div>
+    </div>
+    <div class="picks" id="picks"></div>
+    <p class="also" id="also"></p>
+    <div class="pack"><b>Pruébalos en pack</b>Llévate tus 3 recomendados en un pack de decants, o súmale 2 más y arma el pack de 5.</div>
+    <a class="btn btn-main" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+      Enviar mi resultado por WhatsApp
+    </a>
+    <p class="wa-note">Se abre WhatsApp con tu resultado ya escrito. Solo dale enviar.<br><button class="link" id="restartBtn" type="button">Hacer el test otra vez</button></p>
+  </section>
+
+  <section class="card coupon">
+    <span class="eyebrow">Descuento por visita</span>
+    <div class="code"><strong id="codeTxt">VISITA10</strong><button type="button" id="copyBtn">Copiar</button></div>
+    <p>Muestra este código en la tienda y recibe <b>10% de descuento</b> en tus decants.</p>
+    <a class="map" id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Cra%2029%20%2328A-28%2C%20Yopal%2C%20Casanare" target="_blank" rel="noopener" aria-label="Abrir la ubicación de la tienda en Google Maps">
+      <svg viewBox="0 0 480 220" role="img" aria-label="Mapa de la tienda en Yopal">
+        <rect width="480" height="220" fill="#e8e6e1"/>
+        <path d="M0 150 C80 140 120 175 210 168 S360 140 480 155 L480 220 0 220Z" fill="#d6e6d2"/>
+        <rect x="300" y="18" width="120" height="58" rx="6" fill="#d6e6d2"/>
+        <g stroke="#ffffff" stroke-linecap="round">
+          <path d="M-10 60 L490 48" stroke-width="16"/>
+          <path d="M-10 120 L490 112" stroke-width="10"/>
+          <path d="M90 -10 L110 230" stroke-width="10"/>
+          <path d="M236 -10 L246 230" stroke-width="18"/>
+          <path d="M380 -10 L392 230" stroke-width="10"/>
+        </g>
+        <g stroke="#f4d58a" stroke-linecap="round"><path d="M236 -10 L246 230" stroke-width="6"/></g>
+        <g font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#8b857f" font-weight="700">
+          <text x="252" y="196" transform="rotate(-87 252 196)">Carrera 29</text>
+          <text x="20" y="44">Calle 28</text>
+          <text x="20" y="106">Calle 28A</text>
+        </g>
+        <g transform="translate(241 86)">
+          <ellipse cx="0" cy="30" rx="12" ry="4" fill="rgba(0,0,0,.18)"/>
+          <path d="M0 30 C-6 18 -18 8 -18 -4 A18 18 0 0 1 18 -4 C18 8 6 18 0 30Z" fill="#c4402f"/>
+          <circle cx="0" cy="-4" r="6.5" fill="#ffffff"/>
+        </g>
+        <g>
+          <rect x="268" y="66" width="150" height="40" rx="10" fill="#ffffff"/>
+          <text x="280" y="84" font-family="Manrope, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1d1b1a">Luxury Store</text>
+          <text x="280" y="99" font-family="Manrope, system-ui, sans-serif" font-size="11" fill="#6f6a66">Cra 29 #28A-28</text>
+        </g>
+      </svg>
+      <div class="map-foot"><div><b>Cra 29 #28A-28</b><span>Yopal, Casanare</span><span style="display:block">Todos los días: 10 a. m. a 12 m. y 2 a 8 p. m.</span></div><em>Cómo llegar →</em></div>
+    </a>
+  </section>
+
+  <footer>Luxury Store · Decants de fragancias · Yopal</footer>
+</div>
+
+<script>
+(function(){
+  // ====== Configuración de la tienda (cambiar aquí) ======
+  var WHATSAPP = "573212387293";      // WhatsApp de la tienda (57 + celular, sin espacios)
+  var CODIGO   = "VISITA10";
+  var DESCUENTO = "10%";
+
+  // ====== Preguntas ======
+  var Q = [
+    {k:"para", name:"Para quién", title:"¿Para quién es la fragancia?", opts:[
+      {v:"H", b:"Para él", s:"Fragancias masculinas"},
+      {v:"D", b:"Para ella", s:"Fragancias femeninas"},
+      {v:"U", b:"Me da igual", s:"Incluye unisex"},
+      {v:"R", b:"Es un regalo", s:"Te ayudamos a acertar"}]},
+    {k:"mom", name:"Momento", title:"¿Cuándo la vas a usar más?", opts:[
+      {v:"a", b:"Día a día", s:"Trabajo, universidad, diario"},
+      {v:"n", b:"Noche y fiesta", s:"Rumba, salidas con amigos"},
+      {v:"c", b:"Una cita", s:"Algo que se recuerde"},
+      {v:"e", b:"Ocasión especial", s:"Eventos, matrimonios"}]},
+    {k:"fam", name:"Aroma", title:"¿Qué tipo de olor te gusta?", opts:[
+      {v:"f", b:"Fresco", s:"Cítrico, limpio, acuático"},
+      {v:"d", b:"Dulce", s:"Vainilla, caramelo, frutas"},
+      {v:"m", b:"Amaderado", s:"Maderas, oud, especias"},
+      {v:"l", b:"Floral", s:"Flores, femenino, suave"}]},
+    {k:"int", name:"Intensidad", title:"¿Qué tanto quieres que se note?", opts:[
+      {v:1, b:"Suave", s:"Cercano, para el calor de Yopal"},
+      {v:2, b:"Que se sienta", s:"Equilibrado, dura el día"},
+      {v:3, b:"Que deje estela", s:"Potente y de larga duración"}]}
+  ];
+
+  // ====== Inventario de decants ======
+  // [nombre, género H/D/U, familia principal, familia secundaria, momentos, intensidad 1-3, notas]
+  // Familias: f fresco, d dulce, m amaderado, l floral. Momentos: a día, n noche, c cita, e especial.
+  // Las clasificaciones son aproximadas (notas públicas de cada perfume) y se pueden ajustar.
+  var P = [
+    ["Santal 33","U","m","","ae",2,"Sándalo, cuero y cardamomo"],
+    ["212 VIP Men","H","d","f","nc",2,"Vodka, lima, jengibre y ámbar"],
+    ["L'Ombre Nomade","U","m","d","en",3,"Oud, incienso y frutos rojos"],
+    ["Lapidus Pour Homme","H","m","d","n",3,"Especias, piña y maderas"],
+    ["212 VIP Black","H","d","m","n",3,"Absenta, vainilla y almizcle negro"],
+    ["Swiss Army","H","f","","a",1,"Cítricos y hierbas frescas"],
+    ["Winner Sport","H","f","","a",1,"Cítrico y deportivo"],
+    ["Toy Boy","H","m","l","nc",2,"Rosa, pimienta y maderas"],
+    ["Invictus","H","f","d","an",2,"Toronja, notas marinas y ámbar"],
+    ["Issey Miyake Men","H","f","","a",1,"Yuzu, notas acuáticas y maderas"],
+    ["Pino Silvestre","H","f","m","a",1,"Pino, lavanda y cítricos"],
+    ["Bad Boy","H","d","m","nc",2,"Pimienta, cacao y haba tonka"],
+    ["Ultra Male","H","d","","nc",3,"Pera, lavanda y vainilla negra"],
+    ["Lacoste Red","H","f","","a",1,"Manzana verde y menta"],
+    ["Baccarat Rouge 540","U","d","m","ce",3,"Azafrán, ámbar y cedro"],
+    ["Honor & Glory","H","d","","n",3,"Piña, crème brûlée y canela"],
+    ["One Million","H","d","m","n",3,"Canela, cuero y ámbar"],
+    ["Bharara King","H","d","f","an",2,"Naranja, bergamota y vainilla"],
+    ["Mandarin Sky","H","d","f","nc",2,"Mandarina, haba tonka y caramelo"],
+    ["Diesel Plus Plus","H","f","","a",1,"Fresco y especiado"],
+    ["Tommy","H","f","","a",1,"Menta, manzana y algodón"],
+    ["Versace Eros","H","d","f","nc",3,"Menta, manzana verde y vainilla"],
+    ["Eros Flame","H","m","d","n",2,"Pimienta, limón y maderas"],
+    ["Creed Silver Mountain Water","H","f","","ae",1,"Té verde, bergamota y grosella"],
+    ["Jean Paul Gaultier Le Male","H","d","","nc",2,"Lavanda, menta y vainilla"],
+    ["Oud for Glory","U","m","","en",3,"Oud, azafrán y pachulí"],
+    ["Club de Nuit Intense","H","m","f","en",3,"Piña, abedul ahumado y almizcle"],
+    ["Bleu de Chanel","H","m","f","ae",2,"Toronja, incienso y cedro"],
+    ["Amber Oud Gold","U","d","","n",3,"Ámbar, frutas y vainilla"],
+    ["Lacoste Blanca","H","f","","a",1,"Toronja, romero y cedro"],
+    ["Born in Roma Uomo","H","d","m","nc",2,"Sal, salvia y vainilla"],
+    ["CK One","U","f","","a",1,"Té verde, cítricos y almizcle"],
+    ["Khamrah","U","d","m","nc",3,"Canela, dátil, praliné y vainilla"],
+    ["Arabians Tonka","U","d","m","n",3,"Haba tonka, oud y azafrán"],
+    ["Orientica Amber Rouge","U","d","m","e",3,"Ámbar, azafrán y jazmín"],
+    ["Orientica Oud Saffron","U","m","","e",3,"Oud, azafrán y rosa"],
+    ["Bharara Bleu","H","f","m","a",2,"Fresco y amaderado"],
+    ["Ahli Vega","U","f","","a",2,"Cítricos y almizcle"],
+    ["Good Girl","D","d","l","nc",3,"Tuberosa, cacao y haba tonka"],
+    ["La Vie est Belle","D","d","l","ce",3,"Iris, praliné y vainilla"],
+    ["Thank U Next","D","d","","ac",2,"Pera, coco y frambuesa"],
+    ["Light Blue","D","f","","a",1,"Limón siciliano y manzana"],
+    ["Perry Ellis 360","D","l","f","a",1,"Floral y fresco"],
+    ["Heiress","D","l","d","a",2,"Frutas, flores y vainilla"],
+    ["Tommy Girl","D","f","l","a",1,"Té, mandarina y flores"],
+    ["Fantasy Britney Spears","D","d","","ac",2,"Kiwi, cupcake y orquídea"],
+    ["212 VIP Rosé","D","l","f","n",2,"Champaña rosada y flores"],
+    ["Olympéa","D","d","l","nc",2,"Vainilla salada y jazmín de agua"],
+    ["9am Dive","U","f","","a",2,"Cítricos, menta y notas acuáticas"],
+    ["Paris Hilton Can Can","D","l","d","n",2,"Nectarina, orquídea y ámbar"],
+    ["Ralph Lauren Ralph","D","f","l","a",1,"Manzana, mandarina y flores"],
+    ["Cloud Pink","D","d","","ac",2,"Pera, vainilla y algodón de azúcar"],
+    ["Yara Candy","D","d","","a",2,"Frutas dulces y vainilla"],
+    ["Loquito por ti","D","d","","a",1,"Dulce y frutal"],
+    ["Yara","D","d","l","ac",2,"Orquídea, frutas tropicales y vainilla"],
+    ["Toy 2 Pearl","D","l","f","a",1,"Mandarina, magnolia y almizcle"],
+    ["Bleecker Street","U","f","m","a",2,"Menta, violeta y musgo"],
+    ["Il Femme (Ilmin)","D","l","d","ac",2,"Floral y frutal"],
+    ["Coconut Passion","D","d","","a",1,"Coco y vainilla"],
+    ["Cloud","D","d","","ac",2,"Lavanda, coco y caramelo"],
+    ["Carolina Herrera","D","l","","e",2,"Jazmín, tuberosa y sándalo"],
+    ["Paris Hilton","D","l","d","a",2,"Melón, durazno y flores"],
+    ["Lady Million","D","l","d","n",3,"Frambuesa, jazmín y miel"],
+    ["Bright Crystal","D","l","f","a",1,"Granada, peonía y loto"],
+    ["Omnia Coral","D","l","f","a",1,"Goji, hibisco y granada"],
+    ["Bharara Viking","U","m","f","n",3,"Especias, cítricos y maderas"],
+    ["Il Kakuno (Ilmin)","U","d","","nc",2,"Dulce y cálido"],
+    ["Lattafa Amethyst","U","l","","e",2,"Rosa, iris y almizcle"],
+    ["Bade'e Al Oud Sublime","U","d","l","n",3,"Manzana, rosa y oud suave"],
+    ["Orientica Royal Amber","U","d","m","n",3,"Ámbar, vainilla y maderas"],
+    ["Erba Pura","U","d","f","nce",3,"Frutas cítricas, ámbar y vainilla"],
+    ["9pm","H","d","m","nc",3,"Manzana, canela, vainilla y ámbar"],
+    ["Odyssey Candee","D","d","","ac",2,"Caramelo, frutos rojos y vainilla"],
+    ["Dior J'adore","D","l","","ec",2,"Ylang-ylang, rosa y jazmín"],
+    ["212 Sexy","D","d","l","nc",2,"Pimienta rosa, gardenia y vainilla"]
+  ];
+
+  var FAM = {f:"Fresco", d:"Dulce", m:"Amaderado", l:"Floral"};
+  var MOM = {a:"Día a día", n:"Noche", c:"Cita", e:"Especial"};
+  var GEN = {H:"Para él", D:"Para ella", U:"Unisex"};
+
+  var ans = {}; var step = 0;
+  var $ = function(id){return document.getElementById(id)};
+
+  function render(){
+    var q = Q[step];
+    $("stepLabel").textContent = "Pregunta " + (step+1) + " de " + Q.length;
+    $("stepName").textContent = q.name;
+    $("barFill").style.width = ((step+1)/Q.length*100) + "%";
+    $("qTitle").textContent = q.title;
+    var box = $("opts"); box.innerHTML = "";
+    q.opts.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt";
+      b.setAttribute("aria-pressed", ans[q.k] === o.v ? "true" : "false");
+      b.innerHTML = "<b></b><span></span>";
+      b.firstChild.textContent = o.b; b.lastChild.textContent = o.s;
+      b.addEventListener("click", function(){
+        ans[q.k] = o.v;
+        if (step < Q.length-1){ step++; render(); } else { showResult(); }
+      });
+      box.appendChild(b);
+    });
+    $("backBtn").hidden = step === 0;
+  }
+
+  function score(p){
+    var s = 0;
+    if (p[2] === ans.fam) s += 6; else if (p[3] === ans.fam) s += 3;
+    if (p[4].indexOf(ans.mom) >= 0) s += 3;
+    s -= Math.abs(p[5] - ans.int) * 1.6;
+    if (ans.para === "R" && p[2] !== "m") s += 0.5; // para regalo, opciones más fáciles de acertar
+    return s;
+  }
+
+  function fits(p){
+    if (ans.para === "H") return p[1] !== "D";
+    if (ans.para === "D") return p[1] !== "H";
+    return true;
+  }
+
+  function climate(p){
+    if (p[5] === 1) return "Clima cálido";
+    if (p[5] === 2) return "Día y noche";
+    return "Larga duración";
+  }
+
+  function bottle(seed){
+    // Decant (atomizador de 10 ml) sobre pedestal, al estilo de la tarjeta de producto
+    var tints = ["#d9b98a","#c9a3a0","#a9bfc4","#c8b6d6","#b7c9a6","#e0c1a0"];
+    var t = tints[seed % tints.length];
+    return '<svg viewBox="0 0 120 138" aria-hidden="true">' +
+      '<ellipse cx="60" cy="122" rx="44" ry="8" fill="#e2e2e2"/>' +
+      '<rect x="16" y="112" width="88" height="12" rx="6" fill="#fafafa"/>' +
+      '<ellipse cx="60" cy="112" rx="44" ry="7" fill="#ffffff"/>' +
+      '<rect x="53" y="20" width="14" height="10" rx="2" fill="#2b2b2b"/>' +
+      '<rect x="55" y="12" width="10" height="9" rx="2" fill="#8f8f8f"/>' +
+      '<rect x="49" y="30" width="22" height="80" rx="6" fill="#ffffff" stroke="#cfcfcf"/>' +
+      '<rect x="51" y="52" width="18" height="56" rx="4" fill="' + t + '" opacity=".85"/>' +
+      '<rect x="53" y="34" width="3" height="70" rx="1.5" fill="#ffffff" opacity=".7"/>' +
+      '<rect x="49" y="66" width="22" height="16" fill="#ffffff" opacity=".92"/>' +
+      '<text x="60" y="77" text-anchor="middle" font-family="Michroma, Arial, sans-serif" font-size="5.2" fill="#1d1b1a">LUXURY</text>' +
+      '</svg>';
+  }
+
+  var lastPicks = [];
+
+  function showResult(){
+    var list = P.filter(fits).map(function(p,i){return {p:p, s:score(p), i:i}});
+    list.sort(function(a,b){return b.s - a.s || a.i - b.i});
+    var top = list.slice(0,3), more = list.slice(3,5);
+    lastPicks = top.map(function(x){return x.p[0]});
+
+    var ansTxt = answerLabels();
+    $("answers").innerHTML = "";
+    ansTxt.forEach(function(t){var s=document.createElement("span"); s.textContent=t; $("answers").appendChild(s);});
+
+    var box = $("picks"); box.innerHTML = "";
+    top.forEach(function(x,n){
+      var p = x.p;
+      var el = document.createElement("article"); el.className = "pick";
+      el.innerHTML = '<div class="tile"><span class="rank">0' + (n+1) + '</span>' + bottle(x.i) + '</div>' +
+        '<div class="pick-body"><small></small><h3></h3><p></p><div class="pills"></div></div>';
+      el.querySelector("small").textContent = (n === 0 ? "Tu match · " : "") + GEN[p[1]];
+      el.querySelector("h3").textContent = p[0];
+      el.querySelector("p").textContent = p[6];
+      var pills = el.querySelector(".pills");
+      [[FAM[p[2]],""],[climate(p),""],[MOM[p[4].indexOf(ans.mom) >= 0 ? ans.mom : p[4][0]],"teal"]].forEach(function(pp){
+        var s = document.createElement("span"); s.className = "pill " + pp[1]; s.textContent = pp[0]; pills.appendChild(s);
+      });
+      box.appendChild(el);
+    });
+
+    $("also").innerHTML = "";
+    var b = document.createElement("b"); b.textContent = "También te pueden gustar: ";
+    $("also").appendChild(b);
+    $("also").appendChild(document.createTextNode(more.map(function(x){return x.p[0]}).join(" y ") + "."));
+
+    $("waBtn").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(waText(ansTxt, top, more));
+
+    $("quiz").hidden = true; $("result").hidden = false;
+    $("result").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  }
+
+  function answerLabels(){
+    return Q.map(function(q){
+      var o = q.opts.filter(function(o){return o.v === ans[q.k]})[0];
+      return o ? o.b : "";
+    });
+  }
+
+  function waText(ansTxt, top, more){
+    return "Hola Luxury Store, hice el test de fragancias.\n\n" +
+      "Mis respuestas: " + ansTxt.join(" · ") + "\n\n" +
+      "Mis 3 recomendados:\n" +
+      top.map(function(x,n){return (n+1) + ". " + x.p[0] + " (" + FAM[x.p[2]] + ")"}).join("\n") + "\n\n" +
+      "También me sugirieron: " + more.map(function(x){return x.p[0]}).join(", ") + "\n\n" +
+      "Quiero información del pack de decants. Tengo el código " + CODIGO + " (" + DESCUENTO + " en tienda).";
+  }
+
+  $("backBtn").addEventListener("click", function(){ if (step > 0){ step--; render(); } });
+  $("restartBtn").addEventListener("click", function(){
+    ans = {}; step = 0; render();
+    $("result").hidden = true; $("quiz").hidden = false;
+    $("quiz").scrollIntoView({block:"start"});
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "Copiado"; setTimeout(function(){btn.textContent = "Copiar"}, 1800); }
+    function fallback(){ var r = document.createRange(); r.selectNodeContents($("codeTxt")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Seleccionado"; }
+    try { navigator.clipboard.writeText(CODIGO).then(done, fallback); } catch(e){ fallback(); }
+  });
+
+  $("codeTxt").textContent = CODIGO;
+  render();
+})();
+</script>
+
+</body>
+</html>
